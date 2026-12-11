@@ -40,7 +40,7 @@ const DATA_SOURCE = config.baseUrl.includes("mock.") ? "mock (test data)" : "liv
 
 // Write tools that stay enabled. Every get_* tool is kept as well.
 // Anything else the upstream package registers is removed: all delete_* and
-// remove_* tools, account and settings changes, balance-history edits, crypto
+// remove_* tools, account edits and settings changes, balance-history edits, crypto
 // edits, and the file-attachment upload (it reads the server's filesystem).
 const WRITE_TOOLS = new Set([
     "create_transactions",
@@ -54,6 +54,7 @@ const WRITE_TOOLS = new Set([
     "create_tag",
     "update_tag",
     "trigger_plaid_fetch",
+    "create_manual_account",
 ]);
 
 const isAllowed = (name) => name.startsWith("get_") || WRITE_TOOLS.has(name);
@@ -75,8 +76,8 @@ function buildServer() {
         {
             description:
                 "Check that this server can reach Lunch Money and list which tools are enabled. " +
-                "This server can read everything and add or edit transactions, categories and tags; " +
-                "it cannot delete anything or change accounts, budgets or settings.",
+                "This server can read everything, add or edit transactions, categories and tags, and create manual accounts; " +
+                "it cannot delete anything or change existing accounts, budgets or settings.",
             annotations: { readOnlyHint: true },
         },
         async () => {
