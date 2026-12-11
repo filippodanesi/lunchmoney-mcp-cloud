@@ -16,8 +16,9 @@ It is a thin wrapper around **[lunchmoney-mcp](https://github.com/akutishevsky/l
 | Read | Everything: transactions, categories, tags, accounts, budgets, recurring items, balance history |
 | Transactions | Add, edit, recategorize, bulk edit, split, unsplit, group |
 | Categories and tags | Create and edit |
+| Accounts | Create manual accounts |
 | Bank sync | Trigger a refresh of connected accounts |
-| **Not available** | Any delete, budget changes, account creation or edits, settings, balance-history edits, crypto edits, file uploads |
+| **Not available** | Any delete, budget changes, edits to existing accounts, settings, balance-history edits, crypto edits, file uploads |
 
 The limits are enforced in `server.mjs` with an allowlist: tools that are not listed there are removed before the server starts answering. A new tool added upstream stays disabled until it is added to the list.
 
