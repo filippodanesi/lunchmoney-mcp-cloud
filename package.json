@@ -1,0 +1,13 @@
+{
+  "name": "lunchmoney-mcp-cloud",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted remote MCP server for Lunch Money (limited write, no deletions)",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server.mjs" },
+  "dependencies": {
+    "@akutishevsky/lunchmoney-mcp": "4.0.1"
+  }
+}
